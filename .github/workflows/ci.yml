@@ -5,25 +5,13 @@ on:
     branches: [ "main" ]
   pull_request:
     branches: [ "main" ]
-  workflow_dispatch:
+  
 
 jobs:
-  build:
+  lint-yaml:
     runs-on: ubuntu-latest
-
     steps:
       - uses: actions/checkout@v6
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v6
-        with:
-          node-version: 24
-
-      - name: Check Node and npm versions
-        run: node -v && npm -v
-
-      - name: Install dependencies
-        run: npm install
-
-      - name: Run linter
-        run: npm run lint
+      - name: Lint YAML files
+        uses: ibiqlik/action-yamllint@v3
